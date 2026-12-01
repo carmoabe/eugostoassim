@@ -107,7 +107,6 @@ table.ev td{border:1px solid #bbb;padding:6px 10px;text-align:left}
     <label>Data<input id="data" type="date"></label>
     <label>Local do evento<input id="local"></label>
     <div class="row"><label>Início da banda<input id="ini" type="time"></label><label>Término da banda<input id="fim" type="time"></label></div>
-    <div class="hint">Se o término for depois da meia-noite, o contrato coloca o dia seguinte sozinho.</div>
     <div class="row"><label>Duração do show (horas)<input id="horas" type="number" min="1"></label><label>Repertório até (dias antes)<input id="repDias" type="number" min="1"></label></div>
   </fieldset>
 
@@ -189,8 +188,6 @@ const valor=n=>n?'<span class="f">R$ '+brl(n)+' ('+extenso(n)+')</span>':'<span 
 /* ===== contrato ===== */
 function pages(){
   const tipo=S.tipo=='Outro'?S.tipoOutro:S.tipo;
-  let fimData=S.data;
-  if(S.data&&S.ini&&S.fim&&S.fim<=S.ini){const d=new Date(S.data+'T12:00');d.setDate(d.getDate()+1);fimData=d.toISOString().slice(0,10)}
   const ass=S.dataAss?new Date(S.dataAss+'T12:00'):null;
   const total=num(S.total),ent=num(S.entrada),saldo=Math.max(total-ent,0);
   const parte=p=>`<p>NOME: ${v(p+'nome')}<br>CPF: ${v(p+'cpf')}<br>RG: ${v(p+'rg')}<br>TELEFONE: ${v(p+'tel')}<br>ENDEREÇO: ${v(p+'end')}<br>E-MAIL: ${v(p+'email')}</p>`;
@@ -210,7 +207,7 @@ function pages(){
    <tr><td>DATA: ${S.data?'<span class="f">'+dBR(S.data)+'</span>':'<span class="e">__/__/____</span>'}</td></tr>
    <tr><td>LOCAL DO EVENTO: ${v('local')}</td></tr>
    <tr><td>HORÁRIO DE INÍCIO DA BANDA: ${S.ini?'<span class="f">'+hBR(S.ini)+'</span>':'<span class="e">__h__</span>'}</td></tr>
-   <tr><td>HORÁRIO DE TÉRMINO DA BANDA: ${S.fim?'<span class="f">'+hBR(S.fim)+'</span>':'<span class="e">__h__</span>'} do dia ${fimData?'<span class="f">'+dBR(fimData)+'</span>':'<span class="e">__/__/____</span>'}</td></tr></table>
+   <tr><td>HORÁRIO DE TÉRMINO DA BANDA: ${S.fim?'<span class="f">'+hBR(S.fim)+'</span>':'<span class="e">__h__</span>'}</td></tr></table>
    <h2>Duração do show</h2>
    <p><b>Cláusula 2ª:</b> O show terá duração de <span class="f">${esc(S.horas)} (${exF(S.horas)})</span> horas consecutivas, a partir do horário de início da banda, descrito no quadro acima. Nos demais momentos o DJ, que a Contratante designar, tocará as músicas, conforme roteiro previamente estipulado por esta.</p>
    <p><b>Parágrafo primeiro:</b> Se, por qualquer motivo, houver atraso nos horários indicados no quadro acima por parte da Contratante, o Contratado poderá decidir estender o horário de término do show, desde que a banda tenha a agenda disponível na data do evento.</p>
