@@ -58,7 +58,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--red)}
 .sum .it{display:flex;gap:6px;font-family:'Libre Baskerville',serif;font-size:12.5px;margin-bottom:15px}
 .sum .it span:nth-child(2){flex:1;border-bottom:2px dotted #bbb;margin-bottom:4px}
 .sum .it span:last-child{color:var(--red);font-weight:700}
-.sum .f2{position:absolute;right:52px;top:560px;width:230px;height:330px;background:url(festa2.jpg) 70% center/cover;box-shadow:14px 14px 0 var(--red)}
+.sum .f2{position:absolute;right:46px;top:548px;width:262px;height:400px;background:url(festa2.jpg) 92% 20%/cover;box-shadow:14px 14px 0 var(--red)}
 .sum .frase{position:absolute;right:52px;top:920px;width:250px;text-align:right;font-family:'Satisfy',cursive;font-size:26px;color:var(--red);line-height:1.2}
 .pg.land{width:1123px;height:794px;padding:40px 60px 50px 50px;page:land}
 .img-pg{display:block;width:100%;height:640px;object-fit:contain}
@@ -205,9 +205,9 @@ function pages(){
   const parte=p=>`<p>NOME: ${v(p+'nome')}<br>CPF: ${v(p+'cpf')}<br>RG: ${v(p+'rg')}<br>TELEFONE: ${v(p+'tel')}<br>ENDEREÇO: ${v(p+'end')}<br>E-MAIL: ${v(p+'email')}</p>`;
   const dois=!!S.c2nome;
   const P=[];
-  P.push(`<div class="pg cover"><img src="logo.jpg" alt="Eu Gosto Assim"><h1>Contrato de Prestação<br>de Serviços Musicais<br>e Artísticos</h1><div class="yr">${ass?ass.getFullYear():''}</div><div class="bot"></div></div>`);
+  P.push(`<div class="pg cover"><img src="logo.jpg" alt="Eu Gosto Assim"><h1>Contrato de Prestação<br>de Serviços Musicais<br>e Artísticos</h1><div class="yr">${S.data?S.data.slice(0,4):(ass?ass.getFullYear():'')}</div><div class="bot"></div></div>`);
   const it=[['QUAL É O OBJETO DESTE CONTRATO?',3],['DURAÇÃO DO SHOW',3],['REPERTÓRIO MUSICAL',4],['OBRIGAÇÕES',4],['PAGAMENTO',5],['RESCISÃO CONTRATUAL',6],['DISPOSIÇÕES GERAIS',6],['ELEIÇÃO DO FORO',8],['ANEXO 1 – RIDER TÉCNICO',9],['ANEXO 2 – ESTRUTURA DE PALCO',10]];
-  P.push(`<div class="pg sum"><div class="hero"><div class="tag">Banda Eu Gosto Assim</div><h1>Sumário</h1></div><div class="lista">${it.map(i=>`<div class="it"><span>${i[0]}</span><span></span><span>${i[1]}</span></div>`).join('')}</div><div class="f2"></div><div class="frase">a festa do jeito<br>que você gosta</div></div>`);
+  P.push(`<div class="pg sum"><div class="hero"><div class="tag">Banda Eu Gosto Assim</div><h1>Sumário</h1></div><div class="lista">${it.map(i=>`<div class="it"><span>${i[0]}</span><span></span><span>${i[1]}</span></div>`).join('')}</div><div class="f2"></div></div>`);
   P.push(`<div class="pg"><h2>Contratante${dois?'s':''}:</h2><div class="box">${parte('c1')}</div>${dois?`<div class="box">${parte('c2')}</div>`:''}
    <h2>Contratado:</h2><div class="box"><p>NOME: ${v('kNome')}<br>CPF: ${v('kCpf')}<br>RG: ${v('kRg')}<br>TELEFONE: ${v('kTel')}<br>ENDEREÇO: ${v('kEnd')}<br>E-MAIL: ${v('kEmail')}</p></div>
    <p>As partes acima entendem como justas as seguintes cláusulas e condições do presente contrato:</p></div>`);
