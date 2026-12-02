@@ -32,7 +32,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--red)}
 .mode-form #preview,.mode-prev #form{display:none}
 
 /* ===== páginas A4 ===== */
-.pg{width:794px;height:1123px;margin:0 auto 14px;background:#fff;position:relative;overflow:hidden;
+.pg{-webkit-print-color-adjust:exact;print-color-adjust:exact;width:794px;height:1123px;margin:0 auto 14px;background:#fff;position:relative;overflow:hidden;
   font-family:'Roboto Slab',Georgia,serif;font-size:12.6px;line-height:1.55;color:#262626;padding:64px 78px 70px 70px;text-align:justify}
 .pg:after{content:"";position:absolute;right:0;top:0;bottom:0;width:12px;background:var(--red)}
 .pn{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:12px;color:var(--red)}
@@ -49,10 +49,22 @@ details summary{cursor:pointer;font-weight:700;color:var(--red)}
 .cover img{display:block;width:330px;margin:50px auto 0}
 .cover h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:44px;line-height:1.25;text-align:center;margin:200px 0 0}
 .cover .yr{position:absolute;bottom:80px;left:0;right:0;text-align:center;font-family:Georgia,serif;font-size:20px}
-.sum h1{font-family:'Satisfy',cursive;font-weight:400;color:var(--red);font-size:56px;margin:20px 0 30px}
-.sum .it{display:flex;gap:6px;font-family:'Libre Baskerville',serif;font-size:13px;margin-bottom:16px}
-.sum .it span:nth-child(2){flex:1;border-bottom:2px dotted #999;margin-bottom:4px}
-.sum img{position:absolute;left:250px;bottom:80px;width:290px}
+.sum{padding:0}
+.sum .hero{position:relative;height:500px;background:url(festa1.jpg) center 30%/cover}
+.sum .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(120,20,20,.85))}
+.sum h1{position:absolute;z-index:1;left:64px;bottom:22px;margin:0;font-family:'Satisfy',cursive;font-weight:400;color:#fff;font-size:78px;line-height:1}
+.sum .tag{position:absolute;z-index:1;left:70px;bottom:118px;color:#fff;font:600 11px 'Roboto Slab',serif;letter-spacing:.3em;text-transform:uppercase}
+.sum .lista{position:absolute;left:64px;top:548px;width:400px}
+.sum .it{display:flex;gap:6px;font-family:'Libre Baskerville',serif;font-size:12.5px;margin-bottom:15px}
+.sum .it span:nth-child(2){flex:1;border-bottom:2px dotted #bbb;margin-bottom:4px}
+.sum .it span:last-child{color:var(--red);font-weight:700}
+.sum .f2{position:absolute;right:52px;top:560px;width:230px;height:330px;background:url(festa2.jpg) 70% center/cover;box-shadow:14px 14px 0 var(--red)}
+.sum .frase{position:absolute;right:52px;top:920px;width:250px;text-align:right;font-family:'Satisfy',cursive;font-size:26px;color:var(--red);line-height:1.2}
+.img-pg{display:block;width:100%;height:930px;object-fit:contain}
+.palco img{display:block;width:100%;height:560px;object-fit:cover;margin-top:14px}
+.palco table{border-collapse:collapse;width:100%;margin:10px 0}
+.palco td{border:1px solid #bbb;padding:8px 12px}
+.palco td:first-child{width:40%;font-weight:600;color:var(--red)}
 .box{border:1px solid #bbb;padding:10px 14px;margin-bottom:16px}
 .box b{color:var(--red)}
 table.ev{width:100%;border-collapse:collapse;margin:8px 0 12px}
@@ -126,8 +138,10 @@ table.ev td{border:1px solid #bbb;padding:6px 10px;text-align:left}
     <div class="row"><label>Testemunha 2<input id="t2nome"></label><label>CPF<input id="t2cpf" inputmode="numeric" data-mask="cpf"></label></div>
   </fieldset>
 
-  <fieldset><legend>Anexo – Rider técnico</legend>
-    <textarea id="rider" placeholder="Lista de equipamentos. Em branco, a página do anexo sai do contrato."></textarea>
+  <fieldset><legend>Tamanho do palco</legend>
+    <div class="row"><label>Largura (m)<input id="palcoL" inputmode="decimal"></label><label>Profundidade (m)<input id="palcoP" inputmode="decimal"></label></div>
+    <label>Altura (m)<input id="palcoA" inputmode="decimal"></label>
+    <div class="hint">O rider técnico entra sempre no fim do contrato, junto com esta página do palco.</div>
   </fieldset>
 
   <fieldset><details><summary>Equipe e multas</summary>
@@ -194,8 +208,8 @@ function pages(){
   const dois=!!S.c2nome;
   const P=[];
   P.push(`<div class="pg cover"><img src="logo.jpg" alt="Eu Gosto Assim"><h1>Contrato de Prestação<br>de Serviços Musicais<br>e Artísticos</h1><div class="yr">${ass?ass.getFullYear():''}</div><div class="bot"></div></div>`);
-  const it=[['QUAL É O OBJETO DESTE CONTRATO?',3],['DURAÇÃO DO SHOW',3],['REPERTÓRIO MUSICAL',4],['OBRIGAÇÕES',4],['PAGAMENTO',5],['RESCISÃO CONTRATUAL',6],['DISPOSIÇÕES GERAIS',6],['ELEIÇÃO DO FORO',8]];
-  P.push(`<div class="pg sum"><h1>Sumário</h1>${it.map(i=>`<div class="it"><span>${i[0]}</span><span></span><span>${i[1]}</span></div>`).join('')}<img src="foto.jpg" alt=""></div>`);
+  const it=[['QUAL É O OBJETO DESTE CONTRATO?',3],['DURAÇÃO DO SHOW',3],['REPERTÓRIO MUSICAL',4],['OBRIGAÇÕES',4],['PAGAMENTO',5],['RESCISÃO CONTRATUAL',6],['DISPOSIÇÕES GERAIS',6],['ELEIÇÃO DO FORO',8],['ANEXO 1 – RIDER TÉCNICO',9],['ANEXO 2 – ESTRUTURA DE PALCO',10]];
+  P.push(`<div class="pg sum"><div class="hero"><div class="tag">Banda Eu Gosto Assim</div><h1>Sumário</h1></div><div class="lista">${it.map(i=>`<div class="it"><span>${i[0]}</span><span></span><span>${i[1]}</span></div>`).join('')}</div><div class="f2"></div><div class="frase">a festa do jeito<br>que você gosta</div></div>`);
   P.push(`<div class="pg"><h2>Contratante${dois?'s':''}:</h2><div class="box">${parte('c1')}</div>${dois?`<div class="box">${parte('c2')}</div>`:''}
    <h2>Contratado:</h2><div class="box"><p>NOME: ${v('kNome')}<br>CPF: ${v('kCpf')}<br>RG: ${v('kRg')}<br>TELEFONE: ${v('kTel')}<br>ENDEREÇO: ${v('kEnd')}<br>E-MAIL: ${v('kEmail')}</p></div>
    <p>As partes acima entendem como justas as seguintes cláusulas e condições do presente contrato:</p></div>`);
@@ -249,8 +263,13 @@ function pages(){
    <div class="sig"><div>CONTRATADO${nm('kNome')}</div></div>
    <p style="margin-top:40px"><b>Testemunhas:</b></p>
    <div class="sig"><div>Nome/rubrica: ${esc(S.t1nome||'')}<br>CPF: ${esc(S.t1cpf||'')}</div><div>Nome/rubrica: ${esc(S.t2nome||'')}<br>CPF: ${esc(S.t2cpf||'')}</div></div></div>`);
-  if((S.rider||'').trim())P.push(`<div class="pg"><h2>Anexo 1 – Rider técnico</h2><div class="rider">${esc(S.rider)}</div></div>`);
-  return P.map((p,i)=>i<2?p:p.replace(/<\/div>$/,`<div class="pn">${i-1}</div></div>`)).join('');
+  P.push(`<div class="pg"><h2 style="margin-top:0">Anexo 1 – Rider técnico</h2><img class="img-pg" src="rider.jpg" alt="Rider técnico"></div>`);
+  const m=k=>S[k]?'<span class="f">'+esc(S[k])+' m</span>':'<span class="e">____ m</span>';
+  P.push(`<div class="pg palco"><h2 style="margin-top:0">Anexo 2 – Estrutura de palco</h2>
+   <p>Para a realização do show, o palco deverá ter, no mínimo, as seguintes dimensões:</p>
+   <table><tr><td>Largura</td><td>${m('palcoL')}</td></tr><tr><td>Profundidade</td><td>${m('palcoP')}</td></tr><tr><td>Altura</td><td>${m('palcoA')}</td></tr></table>
+   <img src="palco.jpg" alt="Estrutura de palco da banda"><p style="font-size:11px;color:#777;margin-top:6px">Exemplo da estrutura de palco montada pela banda.</p></div>`);
+  return P.map((p,i)=>i<2?p:p.replace(/<\/div>$/,`<div class="pn">${i}</div></div>`)).join('');
 }
 
 function render(){
