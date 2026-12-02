@@ -60,7 +60,10 @@ details summary{cursor:pointer;font-weight:700;color:var(--red)}
 .sum .it span:last-child{color:var(--red);font-weight:700}
 .sum .f2{position:absolute;right:52px;top:560px;width:230px;height:330px;background:url(festa2.jpg) 70% center/cover;box-shadow:14px 14px 0 var(--red)}
 .sum .frase{position:absolute;right:52px;top:920px;width:250px;text-align:right;font-family:'Satisfy',cursive;font-size:26px;color:var(--red);line-height:1.2}
-.img-pg{display:block;width:100%;height:930px;object-fit:contain}
+.pg.land{width:1123px;height:794px;padding:40px 60px 50px 50px;page:land}
+.img-pg{display:block;width:100%;height:640px;object-fit:contain}
+@page land{size:A4 landscape;margin:0}
+@media screen{.pg.land{zoom:.7071}}
 .palco img{display:block;width:100%;height:560px;object-fit:cover;margin-top:14px}
 .palco table{border-collapse:collapse;width:100%;margin:10px 0}
 .palco td{border:1px solid #bbb;padding:8px 12px}
@@ -138,11 +141,6 @@ table.ev td{border:1px solid #bbb;padding:6px 10px;text-align:left}
     <div class="row"><label>Testemunha 2<input id="t2nome"></label><label>CPF<input id="t2cpf" inputmode="numeric" data-mask="cpf"></label></div>
   </fieldset>
 
-  <fieldset><legend>Tamanho do palco</legend>
-    <div class="row"><label>Largura (m)<input id="palcoL" inputmode="decimal"></label><label>Profundidade (m)<input id="palcoP" inputmode="decimal"></label></div>
-    <label>Altura (m)<input id="palcoA" inputmode="decimal"></label>
-    <div class="hint">O rider técnico entra sempre no fim do contrato, junto com esta página do palco.</div>
-  </fieldset>
 
   <fieldset><details><summary>Equipe e multas</summary>
     <label>Profissionais na equipe<input id="equipe" type="number" min="1"></label>
@@ -263,11 +261,10 @@ function pages(){
    <div class="sig"><div>CONTRATADO${nm('kNome')}</div></div>
    <p style="margin-top:40px"><b>Testemunhas:</b></p>
    <div class="sig"><div>Nome/rubrica: ${esc(S.t1nome||'')}<br>CPF: ${esc(S.t1cpf||'')}</div><div>Nome/rubrica: ${esc(S.t2nome||'')}<br>CPF: ${esc(S.t2cpf||'')}</div></div></div>`);
-  P.push(`<div class="pg"><h2 style="margin-top:0">Anexo 1 – Rider técnico</h2><img class="img-pg" src="rider.jpg" alt="Rider técnico"></div>`);
-  const m=k=>S[k]?'<span class="f">'+esc(S[k])+' m</span>':'<span class="e">____ m</span>';
+  P.push(`<div class="pg land"><h2 style="margin-top:0">Anexo 1 – Rider técnico</h2><img class="img-pg" src="rider.jpg" alt="Rider técnico"></div>`);
   P.push(`<div class="pg palco"><h2 style="margin-top:0">Anexo 2 – Estrutura de palco</h2>
    <p>Para a realização do show, o palco deverá ter, no mínimo, as seguintes dimensões:</p>
-   <table><tr><td>Largura</td><td>${m('palcoL')}</td></tr><tr><td>Profundidade</td><td>${m('palcoP')}</td></tr><tr><td>Altura</td><td>${m('palcoA')}</td></tr></table>
+   <table><tr><td>Largura</td><td>5 metros</td></tr><tr><td>Profundidade</td><td>4,5 metros</td></tr><tr><td>Tamanho mínimo</td><td>5 x 4,5 metros</td></tr></table>
    <img src="palco.jpg" alt="Estrutura de palco da banda"><p style="font-size:11px;color:#777;margin-top:6px">Exemplo da estrutura de palco montada pela banda.</p></div>`);
   return P.map((p,i)=>i<2?p:p.replace(/<\/div>$/,`<div class="pn">${i}</div></div>`)).join('');
 }
