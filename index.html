@@ -98,6 +98,10 @@ table.ev td{border:1px solid #bbb;padding:6px 10px;text-align:left}
   <fieldset><details id="histBox"><summary id="histTit">Contratos exportados</summary>
     <div id="hist"></div>
   </details></fieldset>
+  <div id="editando" hidden style="background:#fdeaea;border:1px solid #f1bcbc;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px">
+    Editando o contrato de <b id="editNome"></b>. As alterações ficam salvas sozinhas na lista. Toque em <b>Gerar PDF</b> para tirar o PDF atualizado.
+    <button type="button" id="editNovo" style="display:block;margin-top:8px;background:none;border:0;padding:0;color:var(--red);text-decoration:underline;font-size:14px">Sair e começar um contrato novo</button>
+  </div>
   <fieldset><legend>Contratante</legend>
     <label>Nome<input id="c1nome"></label>
     <div class="row"><label>CPF<input id="c1cpf" inputmode="numeric" data-mask="cpf"></label><label>RG<input id="c1rg"></label></div>
@@ -284,7 +288,11 @@ document.getElementById('form').addEventListener('input',ev=>{
   const el=ev.target,m=el.dataset.mask;
   if(m)el.value=masks[m](el.value.replace(/\D/g,''));
   S[el.id]=el.value;save();render();
+  /* editando um contrato salvo: grava a alteração na lista na hora */
+  if(S._id){const h=getH(),e=h.find(x=>x.id==S._id);if(e){e.dados=Object.assign({},S);e.editado=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});setH(h);showH();banner()}}
 });
+function banner(){const h=getH(),e=S._id&&h.find(x=>x.id==S._id);$('editando').hidden=!e;
+  if(e)$('editNome').textContent=S.c1nome||'sem nome'}
 ['total','entrada'].forEach(k=>$(k).addEventListener('blur',()=>{if($(k).value){$(k).value=brl(num($(k).value));S[k]=$(k).value;save();render()}}));
 $('toggle').onclick=()=>{const p=document.body.classList.toggle('mode-prev');document.body.classList.toggle('mode-form',!p);$('toggle').textContent=p?'Editar':'Ver contrato';scrollTo(0,0);fit()};
 /* histórico de contratos exportados (fica salvo neste aparelho) */
@@ -292,17 +300,19 @@ const getH=()=>{try{return JSON.parse(localStorage.getItem('ega_hist')||'[]')}ca
 const setH=h=>{try{localStorage.setItem('ega_hist',JSON.stringify(h))}catch(e){}};
 function addH(){const h=getH(),id=S._id||Date.now().toString(36);S._id=id;save();
   const e={id,quando:new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),dados:Object.assign({},S)};
-  const i=h.findIndex(x=>x.id==id);if(i>=0)h.splice(i,1);h.unshift(e);setH(h);showH()}
+  const i=h.findIndex(x=>x.id==id);if(i>=0)h.splice(i,1);h.unshift(e);setH(h);showH();banner()}
 function showH(){const h=getH();$('histTit').textContent='Contratos exportados ('+h.length+')';
   $('hist').innerHTML=h.length?h.map(e=>{const d=e.dados,t=d.tipo=='Outro'?d.tipoOutro:d.tipo;
-    return`<div class="hi"><div><b>${esc(d.c1nome||'Sem nome')}</b><small>${esc(t||'')} · ${dBR(d.data)||'sem data'} · R$ ${esc(d.total||'0,00')}</small><small>Exportado em ${esc(e.quando)}</small></div>
-    <button type="button" data-a="abrir" data-id="${e.id}">Abrir</button><button type="button" class="x" data-a="del" data-id="${e.id}">Excluir</button></div>`}).join('')
+    return`<div class="hi"><div><b>${esc(d.c1nome||'Sem nome')}</b><small>${esc(t||'')} · ${dBR(d.data)||'sem data'} · R$ ${esc(d.total||'0,00')}</small><small>Exportado em ${esc(e.quando)}${e.editado?' · editado em '+esc(e.editado):''}</small></div>
+    <button type="button" data-a="abrir" data-id="${e.id}">Editar</button><button type="button" class="x" data-a="del" data-id="${e.id}">Excluir</button></div>`}).join('')
    :'<div class="hint">Nenhum contrato exportado ainda. Ao tocar em Gerar PDF, o contrato aparece aqui.</div>'}
 $('hist').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const h=getH(),e=h.find(x=>x.id==b.dataset.id);if(!e)return;
-  if(b.dataset.a=='abrir'){ids.forEach(k=>$(k).value='');S={};S=Object.assign({},e.dados,FIXO);ids.forEach(k=>{if(S[k]!=null)$(k).value=S[k]});save();render();scrollTo(0,0)}
+  if(b.dataset.a=='abrir'){ids.forEach(k=>$(k).value='');S={};S=Object.assign({},e.dados,FIXO);ids.forEach(k=>{if(S[k]!=null)$(k).value=S[k]});save();render();$('histBox').open=false;banner();
+    if(document.body.classList.contains('mode-prev'))$('toggle').click();scrollTo(0,0)}
   else if(b.textContent=='Excluir'){b.textContent='Confirmar';setTimeout(()=>{b.textContent='Excluir'},3000)}
-  else{setH(h.filter(x=>x.id!=e.id));showH()}};
-showH();
+  else{setH(h.filter(x=>x.id!=e.id));showH();banner()}};
+showH();banner();
+$('editNovo').onclick=()=>{armed=true;$('limpar').click()};
 
 /* gera o PDF desenhando cada página como imagem A4 (igual em iPhone, Android e PC) */
 let pdfFile=null,pdfUrl=null;
@@ -340,7 +350,7 @@ $('pdf').onclick=async()=>{
 };
 let armed=false;
 $('limpar').onclick=()=>{if(!armed){armed=true;$('limpar').textContent='Toque de novo para confirmar';setTimeout(()=>{armed=false;$('limpar').textContent='Começar contrato novo (limpa os campos)'},3000);return}
-  try{localStorage.removeItem('ega')}catch(e){}S={};ids.forEach(k=>$(k).value='');S={};load();save();render();
+  try{localStorage.removeItem('ega')}catch(e){}S={};ids.forEach(k=>$(k).value='');S={};load();save();render();banner();
   armed=false;$('limpar').textContent='Começar contrato novo (limpa os campos)';scrollTo(0,0)};
 addEventListener('resize',fit);
 </script>
