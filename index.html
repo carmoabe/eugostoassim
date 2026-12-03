@@ -211,7 +211,7 @@ function pages(){
   const dois=!!S.c2nome;
   const P=[];
   P.push(`<div class="pg cover"><img src="logo.jpg" alt="Eu Gosto Assim"><h1>Contrato de Prestação<br>de Serviços Musicais<br>e Artísticos</h1><div class="yr">${S.data?S.data.slice(0,4):(ass?ass.getFullYear():'')}</div><div class="bot"></div></div>`);
-  const it=[['QUAL É O OBJETO DESTE CONTRATO?',3],['DURAÇÃO DO SHOW',3],['REPERTÓRIO MUSICAL',4],['OBRIGAÇÕES',4],['PAGAMENTO',5],['RESCISÃO CONTRATUAL',6],['DISPOSIÇÕES GERAIS',6],['ELEIÇÃO DO FORO',8],['ANEXO 1 – RIDER TÉCNICO',9],['ANEXO 2 – ESTRUTURA DE PALCO',10]];
+  const it=[['QUAL É O OBJETO DESTE CONTRATO?',4],['DURAÇÃO DO SHOW',4],['REPERTÓRIO MUSICAL',5],['OBRIGAÇÕES',5],['PAGAMENTO',6],['RESCISÃO CONTRATUAL',7],['DISPOSIÇÕES GERAIS',7],['ELEIÇÃO DO FORO',9],['ANEXO 1 – RIDER TÉCNICO',10],['ANEXO 2 – ESTRUTURA DE PALCO',11]];
   P.push(`<div class="pg sum"><div class="hero"><div class="tag">Grupo Eu Gosto Assim</div><h1>Sumário</h1></div><div class="lista">${it.map(i=>`<div class="it"><span>${i[0]}</span><span></span><span>${i[1]}</span></div>`).join('')}</div><div class="f2b"></div><div class="f2"></div></div>`);
   P.push(`<div class="pg"><h2>Contratante${dois?'s':''}:</h2><div class="box">${parte('c1')}</div>${dois?`<div class="box">${parte('c2')}</div>`:''}
    <h2>Contratado:</h2><div class="box"><p>NOME: ${v('kNome')}<br>CPF: ${v('kCpf')}<br>RG: ${v('kRg')}<br>TELEFONE: ${v('kTel')}<br>ENDEREÇO: ${v('kEnd')}<br>E-MAIL: ${v('kEmail')}</p></div>
@@ -271,7 +271,7 @@ function pages(){
    <p>Para a realização do show, o palco deverá ter, no mínimo, as seguintes dimensões:</p>
    <table><tr><td>Largura</td><td>5 metros</td></tr><tr><td>Profundidade</td><td>4,5 metros</td></tr><tr><td>Tamanho mínimo</td><td>5 x 4,5 metros</td></tr></table>
    <div class="foto"></div><p style="font-size:11px;color:#777;margin-top:6px">Exemplo da estrutura de palco montada pela banda.</p></div>`);
-  return P.map((p,i)=>i<2?p:p.replace(/<\/div>$/,`<div class="pn">${i}</div></div>`)).join('');
+  return P.map((p,i)=>i<2?p:p.replace(/<\/div>$/,`<div class="pn">${i+1}</div></div>`)).join('');
 }
 
 function render(){
