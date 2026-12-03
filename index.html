@@ -211,7 +211,7 @@ function pages(){
   const dois=!!S.c2nome;
   const P=[];
   P.push(`<div class="pg cover"><img src="logo.jpg" alt="Eu Gosto Assim"><h1>Contrato de Prestação<br>de Serviços Musicais<br>e Artísticos</h1><div class="yr">${S.data?S.data.slice(0,4):(ass?ass.getFullYear():'')}</div><div class="bot"></div></div>`);
-  const it=[['QUAL É O OBJETO DESTE CONTRATO?',4],['DURAÇÃO DO SHOW',4],['REPERTÓRIO MUSICAL',5],['OBRIGAÇÕES',5],['PAGAMENTO',6],['RESCISÃO CONTRATUAL',7],['DISPOSIÇÕES GERAIS',7],['ELEIÇÃO DO FORO',9],['ANEXO 1 – RIDER TÉCNICO',10],['ANEXO 2 – ESTRUTURA DE PALCO',11]];
+  const it=[['QUAL É O OBJETO DESTE CONTRATO?',1],['DURAÇÃO DO SHOW',2],['REPERTÓRIO MUSICAL',3],['OBRIGAÇÕES',4],['PAGAMENTO',5],['RESCISÃO CONTRATUAL',6],['DISPOSIÇÕES GERAIS',7],['ELEIÇÃO DO FORO',8],['ANEXO 1 – RIDER TÉCNICO',9],['ANEXO 2 – ESTRUTURA DE PALCO',10]];
   P.push(`<div class="pg sum"><div class="hero"><div class="tag">Grupo Eu Gosto Assim</div><h1>Sumário</h1></div><div class="lista">${it.map(i=>`<div class="it"><span>${i[0]}</span><span></span><span>${i[1]}</span></div>`).join('')}</div><div class="f2b"></div><div class="f2"></div></div>`);
   P.push(`<div class="pg"><h2>Contratante${dois?'s':''}:</h2><div class="box">${parte('c1')}</div>${dois?`<div class="box">${parte('c2')}</div>`:''}
    <h2>Contratado:</h2><div class="box"><p>NOME: ${v('kNome')}<br>CPF: ${v('kCpf')}<br>RG: ${v('kRg')}<br>TELEFONE: ${v('kTel')}<br>ENDEREÇO: ${v('kEnd')}<br>E-MAIL: ${v('kEmail')}</p></div>
@@ -224,15 +224,15 @@ function pages(){
    <tr><td>DATA: ${S.data?'<span class="f">'+dBR(S.data)+'</span>':'<span class="e">__/__/____</span>'}</td></tr>
    <tr><td>LOCAL DO EVENTO: ${v('local')}</td></tr>
    <tr><td>HORÁRIO DE INÍCIO DA BANDA: ${S.ini?'<span class="f">'+hBR(S.ini)+'</span>':'<span class="e">__h__</span>'}</td></tr>
-   <tr><td>HORÁRIO DE TÉRMINO DA BANDA: ${S.fim?'<span class="f">'+hBR(S.fim)+'</span>':'<span class="e">__h__</span>'}</td></tr></table>
-   <h2>Duração do show</h2>
+   <tr><td>HORÁRIO DE TÉRMINO DA BANDA: ${S.fim?'<span class="f">'+hBR(S.fim)+'</span>':'<span class="e">__h__</span>'}</td></tr></table></div>`);
+  P.push(`<div class="pg"><h2>Duração do show</h2>
    <p><b>Cláusula 2ª:</b> O show terá duração de <span class="f">${esc(S.horas)} (${exF(S.horas)})</span> horas consecutivas, a partir do horário de início da banda, descrito no quadro acima. Nos demais momentos o DJ, que a Contratante designar, tocará as músicas, conforme roteiro previamente estipulado por esta.</p>
    <p><b>Parágrafo primeiro:</b> Se, por qualquer motivo, houver atraso nos horários indicados no quadro acima por parte da Contratante, o Contratado poderá decidir estender o horário de término do show, desde que a banda tenha a agenda disponível na data do evento.</p>
    <p><b>Parágrafo segundo:</b> Se o Contratado concordar em postergar o horário de término do show, o valor extra a ser cobrado pelo tempo excedente, bem como o tempo que poderá exceder, será decidido por ele, mediante acordo e aceite da outra parte.</p></div>`);
   P.push(`<div class="pg"><h2>Repertório musical</h2>
    <p><b>Cláusula 3ª:</b> No dia do show, as músicas que serão tocadas serão escolhidas pelo responsável que contratou o evento, porém, será levada em consideração as características técnicas da banda que foi selecionada, podendo receber orientações e opiniões profissionais do Contratado para fazer essa escolha.</p>
-   <p><b>Parágrafo único:</b> A lista de músicas tocadas no evento deverá ser elaborada até o prazo limite de <span class="f">${esc(S.repDias)} (${inteiro(+S.repDias||0)})</span> dias antes da realização do mesmo.</p>
-   <h2>Obrigações</h2>
+   <p><b>Parágrafo único:</b> A lista de músicas tocadas no evento deverá ser elaborada até o prazo limite de <span class="f">${esc(S.repDias)} (${inteiro(+S.repDias||0)})</span> dias antes da realização do mesmo.</p></div>`);
+  P.push(`<div class="pg"><h2>Obrigações</h2>
    <p><b>Cláusula 4ª:</b> A banda possui as seguintes obrigações:</p><ol type="a">
    <li>cumprir todas as disposições deste contrato e somente agir de forma diversa por expresso consentimento do Contratante;</li>
    <li>A banda se obriga a estar devidamente habilitada para a realização das atividades decorrentes desta atribuição.</li>
@@ -252,10 +252,10 @@ function pages(){
    <p>O Contratante e seus representantes são responsáveis por qualquer dano aos instrumentos utilizados durante o evento, independentemente de ocorrer antes, durante ou depois da apresentação. Isso inclui danos causados pelo excesso de público, tumultos, brigas ou vandalismo. Eles devem arcar com os custos de proteger ou substituir os equipamentos danificados.</p></div>`);
   P.push(`<div class="pg"><h2>Rescisão contratual</h2>
    <p><b>Cláusula 7ª:</b> As Partes podem cancelar o contrato, de comum acordo, sem prejudicar nenhuma das partes, se ocorrer um evento inesperado ou de força maior, como doenças, falecimento de uma das partes, pandemias ou catástrofes naturais, bem como, caso haja algum problema no acesso rodoviário devido a deslizamentos, acidentes, falta de energia elétrica ou questões de segurança, caso o Contratado precise se deslocar para outra cidade ou estado.</p>
-   <p><b>Cláusula 8ª:</b> Caso qualquer das Partes rescindirem o contrato sem comprovar que ocorreu um evento inesperado ou de força maior, a parte que rescindir deverá pagar uma multa à outra Parte conforme os seguintes prazos: a) se o cancelamento acontecer até <span class="f">${esc(S.rMeses)}</span> meses antes do evento, a multa será de <span class="f">${esc(S.r1)}%</span> do valor total do contrato; b) após essa data, a multa será aumentada para <span class="f">${esc(S.r2)}%</span> do valor total do contrato.</p>
-   <h2>Disposições gerais</h2><p><b>Cláusula 9ª:</b></p>
-   <p><b>9.1:</b> Nos termos dos arts. 7º, I, e 8º da LGPD, o Contratante declara expresso consentimento à Contratada para compartilhar os dados pessoais com colaboradores e parceiros, desde que estritamente necessários à execução deste contrato.</p></div>`);
-  P.push(`<div class="pg"><p><b>9.2:</b> O presente Contrato é pactuado em caráter irrevogável e irretratável, que obriga as partes e seus sucessores, no fiel cumprimento de todas as cláusulas aqui especificadas.</p>
+   <p><b>Cláusula 8ª:</b> Caso qualquer das Partes rescindirem o contrato sem comprovar que ocorreu um evento inesperado ou de força maior, a parte que rescindir deverá pagar uma multa à outra Parte conforme os seguintes prazos: a) se o cancelamento acontecer até <span class="f">${esc(S.rMeses)}</span> meses antes do evento, a multa será de <span class="f">${esc(S.r1)}%</span> do valor total do contrato; b) após essa data, a multa será aumentada para <span class="f">${esc(S.r2)}%</span> do valor total do contrato.</p></div>`);
+  P.push(`<div class="pg"><h2>Disposições gerais</h2><p><b>Cláusula 9ª:</b></p>
+   <p><b>9.1:</b> Nos termos dos arts. 7º, I, e 8º da LGPD, o Contratante declara expresso consentimento à Contratada para compartilhar os dados pessoais com colaboradores e parceiros, desde que estritamente necessários à execução deste contrato.</p>
+   <p><b>9.2:</b> O presente Contrato é pactuado em caráter irrevogável e irretratável, que obriga as partes e seus sucessores, no fiel cumprimento de todas as cláusulas aqui especificadas.</p>
    <p><b>9.3:</b> Este Contrato é reconhecido por ambas as Partes como título executivo, na forma do artigo 784, III, do Código de Processo Civil Brasileiro.</p>
    <p><b>9.4:</b> As partes e testemunhas concordam e reconhecem como válidas as manifestações de vontade emitidas neste contrato em formato eletrônico. Nos moldes do §2º do art. 10 da Medida Provisória nº 2.200-2/2001, são admitidos todos os meios legais de comprovação da autoria e integridade de documentos em forma eletrônica, ainda que não empreguem certificado digital emitido pela ICP-Brasil, como, por exemplo, a assinatura eletrônica na modalidade de cadastro privado, mediante a utilização de perfil de acesso (login e senha).</p></div>`);
   const nm=k=>S[k]?'<br>'+esc(S[k]):'';
@@ -271,7 +271,7 @@ function pages(){
    <p>Para a realização do show, o palco deverá ter, no mínimo, as seguintes dimensões:</p>
    <table><tr><td>Largura</td><td>5 metros</td></tr><tr><td>Profundidade</td><td>4,5 metros</td></tr><tr><td>Tamanho mínimo</td><td>5 x 4,5 metros</td></tr></table>
    <div class="foto"></div><p style="font-size:11px;color:#777;margin-top:6px">Exemplo da estrutura de palco montada pela banda.</p></div>`);
-  return P.map((p,i)=>i<2?p:p.replace(/<\/div>$/,`<div class="pn">${i+1}</div></div>`)).join('');
+  return P.map((p,i)=>i<3?p:p.replace(/<\/div>$/,`<div class="pn">${i-2}</div></div>`)).join('');
 }
 
 function render(){
